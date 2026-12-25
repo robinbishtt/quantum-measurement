@@ -14,9 +14,19 @@ argument together with Landauer's principle.
 ## Files
 
 ```
-bound.py        physics functions
-plots.py        figure generation
-test_bound.py   9 numerical tests
+bound.py        physics functions (Python)
+plots.py        figure generation (Python)
+test_bound.py   9 numerical tests (Python)
+
+tau_measurement.m   measurement bound
+tau_objectivity.m   quantum Darwinism timescale
+tau_syndrome.m      surface-code syndrome time
+tau_circuit_qed.m   dispersive readout bound
+tau_metrology.m     N-level phase-resolution bound
+snr.m               heterodyne SNR
+fidelity.m          piecewise fidelity model
+plots.m             figure generation (MATLAB / Octave)
+run_tests.m         verify the .m functions
 assets/
   f1_model.eps / .png
   f2_Nscale.eps / .png
@@ -35,15 +45,19 @@ a number. No classes, no framework.
 
 ## Requirements
 
-Python 3.8+, numpy, matplotlib.
+Python 3.8+, numpy, matplotlib.  (MATLAB/Octave: any recent version; the
+`.m` files also run in GNU Octave.)
 
 ---
 
 ## Running
 
 ```bash
-python3 plots.py                    # generate all figures
-python3 -m unittest test_bound -v   # run tests
+python3 plots.py                    # generate all figures (Python)
+python3 -m unittest test_bound -v   # run tests (Python)
+
+octave --no-gui --quiet plots.m     # generate all figures (MATLAB/Octave)
+octave --no-gui --quiet run_tests.m # verify the .m functions
 ```
 
 ---
