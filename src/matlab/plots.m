@@ -25,13 +25,13 @@ end
 % ---- Publication style: serif fonts, clean axes ----
 set(0, 'DefaultFigureColor', [1 1 1]);
 set(0, 'DefaultTextFontName', 'Serif');
-set(0, 'DefaultTextFontSize', 11);
-set(0, 'DefaultAxesFontSize', 9.5);
-set(0, 'DefaultAxesLineWidth', 1.0);
-set(0, 'DefaultLineLineWidth', 2.0);
+set(0, 'DefaultTextFontSize', 9);
+set(0, 'DefaultAxesFontSize', 8);
+set(0, 'DefaultAxesLineWidth', 0.8);
+set(0, 'DefaultLineLineWidth', 1.4);
 
-W1 = 4.6;   % inches, single column (made larger)
-H1 = 3.4;
+W1 = 3.4;   % inches wide — standard single-column journal width
+H1 = 2.1;   % inches tall — landscape orientation
 global W1 H1;
 
 fig_model();
@@ -50,7 +50,7 @@ function fig_model()
     fig = figure('Color','w','Position',[100 100 W1*100 H1*100]);
     ax = axes('Parent',fig,'XLim',[0 10],'YLim',[0 6.4], ...
         'XTick',[],'YTick',[],'Box','off');
-    axes(ax);                     % make ax the current axes
+    axes(ax);
     hold on;
     axis equal;
 
@@ -60,22 +60,22 @@ function fig_model()
     % System S.
     circle(1.8, 3.05, 1.0, [0.118 0.463 0.729]); % blue
     text(1.8,3.05,'$S$','HorizontalAlignment','center', ...
-        'VerticalAlignment','middle','FontSize',16,'Color','w','FontWeight','bold');
+        'VerticalAlignment','middle','FontSize',12,'Color','w','FontWeight','bold');
     text(1.8,1.62,'$|\psi\rangle=\sum_i c_i |s_i\rangle$', ...
         'HorizontalAlignment','center','VerticalAlignment','top', ...
-        'FontSize',9,'Color',[0.33 0.33 0.33]);
+        'FontSize',7,'Color',[0.33 0.33 0.33]);
 
     % Quantum channel E_t.
     rectangle('Position',[3.55 2.15 2.1 1.7], ...
         'Curvature',[0.15 0.15], 'EdgeColor',[0.33 0.33 0.33], ...
-        'FaceColor',[0.97 0.97 0.97], 'LineWidth',1.1);
+        'FaceColor',[0.97 0.97 0.97], 'LineWidth',0.9);
     text(4.6,3.28,'$\mathcal{E}_t$','HorizontalAlignment','center', ...
-        'VerticalAlignment','middle','FontSize',13.5,'Color','k');
+        'VerticalAlignment','middle','FontSize',11,'Color','k');
     text(4.6,2.52,'quantum channel','HorizontalAlignment','center', ...
-        'VerticalAlignment','middle','FontSize',8,'Color',[0.47 0.47 0.47]);
+        'VerticalAlignment','middle','FontSize',6.5,'Color',[0.47 0.47 0.47]);
 
     % S -> channel arrow.
-    arrow_line([2.85 3.05],[3.55 3.05],[0.33 0.33 0.33],1.4);
+    arrow_line([2.85 3.05],[3.55 3.05],[0.33 0.33 0.33],1.1);
 
     % Environment fragments.
     cols = [0.749 0.094 0.161;   % red
@@ -86,20 +86,20 @@ function fig_model()
         circle(8.15, ey(k), 0.62, cols(k,:));
         text(8.15,ey(k),sprintf('$E_%d$',k), ...
             'HorizontalAlignment','center','VerticalAlignment','middle', ...
-            'FontSize',10.5,'Color','w','FontWeight','bold');
-        arrow_line([5.75 3.05],[7.55 ey(k)],[0.33 0.33 0.33],1.1);
+            'FontSize',8,'Color','w','FontWeight','bold');
+        arrow_line([5.75 3.05],[7.55 ey(k)],[0.33 0.33 0.33],0.9);
     end
 
     % Bound time arrow below channel.
-    arrow_line([3.55 0.62],[5.75 0.62],[0.33 0.33 0.33],1.2);
+    arrow_line([3.55 0.62],[5.75 0.62],[0.33 0.33 0.33],1.0);
     text(4.65,0.38,'$t \geq \tau_{\mathcal{M}}$', ...
         'HorizontalAlignment','center','VerticalAlignment','top', ...
-        'FontSize',9.5,'Color',[0.33 0.33 0.33]);
+        'FontSize',8,'Color',[0.33 0.33 0.33]);
 
     % Bound equation box.
     text(4.95,6.12,'$\tau_{\mathcal{M}} \geq \frac{\ln N}{2\pi\gamma}$', ...
         'HorizontalAlignment','center','VerticalAlignment','middle', ...
-        'FontSize',11.5,'Color','k');
+        'FontSize',9,'Color','k');
     rectangle('Position',[2.9 5.88 4.1 0.48],'Curvature',[0.3 0.3], ...
         'FaceColor',[0.992 0.953 0.78],'EdgeColor',[0.7 0.7 0.7],'LineWidth',0.7);
 
@@ -132,21 +132,21 @@ function fig_N_scaling()
     axes(ax);
     N = logspace(log10(2),6,600);
     tau_ns = tau_measurement(N,1e9)*1e9;
-    loglog(N,tau_ns,'Color',[0.118 0.463 0.729],'LineWidth',2.0);
+    loglog(N,tau_ns,'Color',[0.118 0.463 0.729],'LineWidth',1.6);
 
     marks = [2 1e3 1e6];
     cols = [0.749 0.094 0.161; 1 0.494 0.055; 0.173 0.627 0.173];
     hold on;
     for k = 1:3
         Nv = marks(k); tv = tau_measurement(Nv,1e9)*1e9;
-        scatter(Nv,tv,46,cols(k,:),'filled','MarkerEdgeColor',[1 1 1], ...
-            'LineWidth',0.8);
+        scatter(Nv,tv,28,cols(k,:),'filled','MarkerEdgeColor',[1 1 1], ...
+            'LineWidth',0.6);
         text(Nv,tv,sprintf('%.2f ns',tv),'HorizontalAlignment','left', ...
-            'VerticalAlignment','bottom','FontSize',9,'Color',cols(k,:));
+            'VerticalAlignment','bottom','FontSize',7,'Color',cols(k,:));
     end
     xlabel('Number of outcomes $N$');
     ylabel('$\tau_{\mathcal{M}}$ (ns)');
-    title('Bound vs $N$, $\gamma/2\pi = 1$ GHz');
+    title('Bound vs $N$, $\gamma/2\pi = 1$ GHz', 'FontSize', 8);
     set(ax,'XScale','log','YScale','log');
     grid on; set(ax,'GridColor',[0.8 0.8 0.8],'GridLineStyle',':');
     set(ax,'TickDir','in');
@@ -163,7 +163,7 @@ function fig_gamma_scaling()
     axes(ax);
     gamma = logspace(2,10,800);
     tau_s = tau_measurement(2,gamma);
-    loglog(gamma,tau_s,'Color',[0.416 0.353 0.753],'LineWidth',2.0); % purple
+    loglog(gamma,tau_s,'Color',[0.416 0.353 0.753],'LineWidth',1.6); % purple
 
     regimes = [1e2 1e5 1e9];
     cols = [0.173 0.627 0.173; 1 0.494 0.055; 0.118 0.463 0.729];
@@ -171,14 +171,14 @@ function fig_gamma_scaling()
     hold on;
     for k = 1:3
         gv = regimes(k); tv = tau_measurement(2,gv);
-        scatter(gv,tv,46,cols(k,:),'filled','MarkerEdgeColor',[1 1 1], ...
-            'LineWidth',0.8);
+        scatter(gv,tv,30,cols(k,:),'filled','MarkerEdgeColor',[1 1 1], ...
+            'LineWidth',0.6);
         text(gv,tv,lbls{k},'HorizontalAlignment','left', ...
-            'VerticalAlignment','bottom','FontSize',9,'Color',cols(k,:));
+            'VerticalAlignment','bottom','FontSize',6.5,'Color',cols(k,:));
     end
     xlabel('$\gamma/2\pi$ (Hz)');
     ylabel('$\tau_{\mathcal{M}}$ (s)');
-    title('Bound vs coupling, $N=2$');
+    title('Bound vs coupling, $N=2$', 'FontSize', 8);
     set(ax,'XScale','log','YScale','log');
     grid on; set(ax,'GridColor',[0.8 0.8 0.8],'GridLineStyle',':');
     set(ax,'TickDir','in');
@@ -203,20 +203,20 @@ function fig_fidelity()
         tau_M = tau_measurement(2,gamma);
         tau_arr = linspace(0,4*tau_M,1000);
         F = fidelity(tau_arr,tau_M,gamma);
-        plot(tau_arr./tau_M,F,'Color',cols(k,:),'LineWidth',1.8);
+        plot(tau_arr./tau_M,F,'Color',cols(k,:),'LineWidth',1.4);
     end
     % vertical reference line tau = tau_M
     xline_ref = line([1 1],[0.45 1.05],'Color',[0.33 0.33 0.33], ...
-        'LineStyle','--','LineWidth',1.2);
+        'LineStyle','--','LineWidth',0.9);
     % horizontal reference lines
-    line([0 4],[1 1],'Color',[0.7 0.7 0.7],'LineStyle',':','LineWidth',1.0);
-    line([0 4],[0.5 0.5],'Color',[0.7 0.7 0.7],'LineStyle',':','LineWidth',1.0);
+    line([0 4],[1 1],'Color',[0.7 0.7 0.7],'LineStyle',':','LineWidth',0.7);
+    line([0 4],[0.5 0.5],'Color',[0.7 0.7 0.7],'LineStyle',':','LineWidth',0.7);
     xlabel('$\tau / \tau_{\mathcal{M}}$');
     ylabel('Fidelity $F$');
     title('Fidelity vs integration time');
     set(ax,'YLim',[0.45 1.05],'XLim',[0 4]);
     legend('$\tau = \tau_{\mathcal{M}}$','Location','southwest', ...
-        'Box','on','EdgeColor',[0.33 0.33 0.33],'FontSize',8.5);
+        'Box','on','EdgeColor',[0.33 0.33 0.33],'FontSize',7.5);
     set(ax,'TickDir','in');
     grid on; set(ax,'GridColor',[0.8 0.8 0.8],'GridLineStyle',':');
     save_fig(fig,'f4_fidelity');
@@ -239,34 +239,34 @@ function fig_darwinism()
     hold on;
     for k = 1:3
         tau_ps = tau_objectivity(d_S_vals(k),R,gamma)*1e12;
-        loglog(R,tau_ps,'Color',cols(k,:),'LineWidth',1.7);
+        loglog(R,tau_ps,'Color',cols(k,:),'LineWidth',1.4);
     end
     tau_macro = tau_objectivity(1e23,1e20,gamma)*1e12;
-    scatter(1e20,tau_macro,46,[0.749 0.094 0.161],'filled', ...
-        'MarkerEdgeColor',[1 1 1],'LineWidth',0.8);
+    scatter(1e20,tau_macro,30,[0.749 0.094 0.161],'filled', ...
+        'MarkerEdgeColor',[1 1 1],'LineWidth',0.6);
     text(1e20,tau_macro,sprintf('%.2f ps',tau_macro), ...
         'HorizontalAlignment','right','VerticalAlignment','bottom', ...
-        'FontSize',9,'Color',[0.749 0.094 0.161]);
+        'FontSize',6.5,'Color',[0.749 0.094 0.161]);
     xlabel('Redundancy $R$');
     ylabel('$\tau_{\rm obj}$ (ps)');
     title('Objectivity timescale, $\gamma = 10^{14}\ s^{-1}$');
     set(ax,'XScale','log','YScale','log');
     legend(lbls,'Location','northwest','Box','on','EdgeColor',[0.33 0.33 0.33], ...
-        'FontSize',9);
+        'FontSize',8);
     set(ax,'TickDir','in');
     grid on; set(ax,'GridColor',[0.8 0.8 0.8],'GridLineStyle',':');
     save_fig(fig,'f5_darwin');
 end
 
 % ---------------------------------------------------------------
-% Helper: save current figure as EPS + 600-DPI PNG
+% Helper: save current figure as EPS + 300-DPI PNG
 % ---------------------------------------------------------------
 function save_fig(fig,name)
     rootdir = fullfile(fileparts(mfilename('fullpath')), '..', '..');
     fpath_eps = fullfile(rootdir, 'figures', 'eps', name);
     fpath_png = fullfile(rootdir, 'figures', 'png', name);
     print(fig,'-depsc',[fpath_eps '.eps']);
-    print(fig,'-dpng','-r600',[fpath_png '.png']);
+    print(fig,'-dpng','-r300',[fpath_png '.png']);
     close(fig);
     fprintf('saved %s\n',name);
 end

@@ -66,6 +66,9 @@ octave --no-gui --quiet plots.m     # generate all figures
 octave --no-gui --quiet run_tests.m # verify the .m functions
 ```
 
+Figures are generated at journal size (single-column, landscape, ~3.4×2.1 in,
+300-DPI PNG + vector EPS) in `figures/png/` and `figures/eps/`.
+
 ---
 
 ## Functions
