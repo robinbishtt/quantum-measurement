@@ -1,18 +1,22 @@
 """Generate publication-quality figures for the quantum measurement bound.
 
 Writes both EPS (for the paper) and high-DPI PNG (for previewing) to
-``assets/``.
+``figures/eps/`` and ``figures/png/`` respectively.
 
-    python3 plots.py
+    cd src/python && python3 plots.py
 """
 
 import os
+import sys
 import numpy as np
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import matplotlib.ticker as mticker
 from matplotlib.ticker import LogFormatterSciNotation
+
+# Make sure `bound.py` (sibling in this folder) can be imported.
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from bound import (
     tau_measurement,
@@ -29,34 +33,38 @@ matplotlib.rcParams.update({
     "font.family": "serif",
     "text.usetex": True,
     "text.latex.preamble": r"\usepackage{amsmath,amssymb}",
-    "font.size": 9,
-    "axes.labelsize": 9.5,
-    "axes.titlesize": 9,
-    "xtick.labelsize": 8,
-    "ytick.labelsize": 8,
-    "legend.fontsize": 8,
-    "lines.linewidth": 1.5,
-    "lines.markersize": 5,
-    "axes.linewidth": 0.8,
-    "xtick.major.width": 0.8,
-    "ytick.major.width": 0.8,
-    "xtick.minor.width": 0.6,
-    "ytick.minor.width": 0.6,
+    "font.size": 11,
+    "axes.labelsize": 11.5,
+    "axes.titlesize": 11,
+    "xtick.labelsize": 9.5,
+    "ytick.labelsize": 9.5,
+    "legend.fontsize": 9.5,
+    "lines.linewidth": 2.0,
+    "lines.markersize": 6,
+    "axes.linewidth": 1.0,
+    "xtick.major.width": 1.0,
+    "ytick.major.width": 1.0,
+    "xtick.minor.width": 0.8,
+    "ytick.minor.width": 0.8,
     "xtick.direction": "in",
     "ytick.direction": "in",
     "xtick.top": True,
     "ytick.right": True,
     "figure.facecolor": "white",
     "savefig.bbox": "tight",
-    "savefig.pad_inches": 0.05,
+    "savefig.pad_inches": 0.08,
 })
 
-OUTDIR = "assets"
-os.makedirs(OUTDIR, exist_ok=True)
+OUTDIR_EPS = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                          "..", "..", "figures", "eps")
+OUTDIR_PNG = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                          "..", "..", "figures", "png")
+os.makedirs(OUTDIR_EPS, exist_ok=True)
+os.makedirs(OUTDIR_PNG, exist_ok=True)
 
-# Single-column figure size (in inches), typical for a 2-column paper.
-W1 = 3.45
-H1 = 2.55
+# Single-column figure size (in inches), made larger for clarity.
+W1 = 4.6
+H1 = 3.4
 
 # Clean, colour-blind-safe palette.
 BLUE = "#1f77b4"
@@ -69,9 +77,9 @@ LIGHT_GREY = "#cccccc"
 
 
 def save(fig, name):
-    """Save a figure as vector EPS and 300-DPI PNG, then close it."""
-    fig.savefig(os.path.join(OUTDIR, name + ".eps"), format="eps")
-    fig.savefig(os.path.join(OUTDIR, name + ".png"), dpi=300)
+    """Save a figure as vector EPS and 600-DPI PNG, then close it."""
+    fig.savefig(os.path.join(OUTDIR_EPS, name + ".eps"), format="eps")
+    fig.savefig(os.path.join(OUTDIR_PNG, name + ".png"), dpi=600)
     plt.close(fig)
     print(f"saved {name}")
 
@@ -79,9 +87,9 @@ def save(fig, name):
 def _style_axes(ax):
     """Apply a clean, consistent look to an axes."""
     for spine in ("top", "right", "bottom", "left"):
-        ax.spines[spine].set_linewidth(0.8)
-    ax.grid(True, which="both", ls=":", lw=0.5, color=LIGHT_GREY)
-    ax.tick_params(which="both", direction="in")
+        ax.spines[spine].set_linewidth(1.0)
+    ax.grid(True, which="both", ls=":", lw=0.6, color=LIGHT_GREY)
+    ax.tick_params(which="both", direction="in", length=4, width=1.0)
 
 
 def fig_model():
@@ -94,27 +102,27 @@ def fig_model():
     # System S.
     s_circ = plt.Circle((1.8, 3.05), 1.0, color=BLUE, zorder=3, ec="none")
     ax.add_patch(s_circ)
-    ax.text(1.8, 3.05, r"$S$", ha="center", va="center", fontsize=13,
+    ax.text(1.8, 3.05, r"$S$", ha="center", va="center", fontsize=16,
             color="white", fontweight="bold", zorder=4)
     ax.text(1.8, 1.62, r"$|\psi\rangle=\sum_i c_i |s_i\rangle$",
-            ha="center", va="top", fontsize=7.5, color=GREY)
+            ha="center", va="top", fontsize=9, color=GREY)
 
     # Quantum channel E_t.
     rect = plt.matplotlib.patches.FancyBboxPatch(
         (3.55, 2.15), 2.1, 1.7,
         boxstyle="round,pad=0.08",
         edgecolor=GREY, facecolor="#f7f7f7",
-        linewidth=0.9, zorder=2,
+        linewidth=1.1, zorder=2,
     )
     ax.add_patch(rect)
     ax.text(4.6, 3.28, r"$\mathcal{E}_t$", ha="center", va="center",
-            fontsize=11.5, color="black")
+            fontsize=13.5, color="black")
     ax.text(4.6, 2.52, r"quantum channel", ha="center", va="center",
-            fontsize=6.5, color="#777777")
+            fontsize=8, color="#777777")
 
     # S -> channel arrow.
     ax.annotate("", xy=(3.55, 3.05), xytext=(2.85, 3.05),
-                arrowprops=dict(arrowstyle="-|>", color=GREY, lw=1.1))
+                arrowprops=dict(arrowstyle="-|>", color=GREY, lw=1.4))
 
     # Environment fragments.
     colors_e = [RED, ORANGE, GREEN]
@@ -123,24 +131,24 @@ def fig_model():
         e_circ = plt.Circle((8.15, ypos), 0.62, color=col, zorder=3, ec="none")
         ax.add_patch(e_circ)
         ax.text(8.15, ypos, rf"$E_{{{k+1}}}$", ha="center", va="center",
-                fontsize=9, color="white", fontweight="bold", zorder=4)
+                fontsize=10.5, color="white", fontweight="bold", zorder=4)
         ax.annotate("", xy=(7.55, ypos), xytext=(5.75, 3.05),
-                    arrowprops=dict(arrowstyle="-|>", color=GREY, lw=0.9,
+                    arrowprops=dict(arrowstyle="-|>", color=GREY, lw=1.1,
                                     connectionstyle="arc3,rad=0.12"))
 
     # Bound time scale arrow below channel.
     ax.annotate("", xy=(3.55, 0.62), xytext=(5.75, 0.62),
-                arrowprops=dict(arrowstyle="<->", color=GREY, lw=1.0))
+                arrowprops=dict(arrowstyle="<->", color=GREY, lw=1.2))
     ax.text(4.65, 0.38, r"$t \geq \tau_{\mathcal{M}}$", ha="center", va="top",
-            fontsize=8, color=GREY)
+            fontsize=9.5, color=GREY)
 
     # Main bound equation.
     ax.text(4.95, 6.12, r"$\tau_{\mathcal{M}} \geq \dfrac{\ln N}{2\pi\gamma}$",
-            ha="center", va="center", fontsize=9.5, color="black",
-            bbox=dict(boxstyle="round,pad=0.35", facecolor="#fdf3c7",
-                      edgecolor="#b8a95e", linewidth=0.7))
+            ha="center", va="center", fontsize=11.5, color="black",
+            bbox=dict(boxstyle="round,pad=0.4", facecolor="#fdf3c7",
+                      edgecolor="#b8a95e", linewidth=0.9))
 
-    fig.tight_layout(pad=0.4)
+    fig.tight_layout(pad=0.6)
     save(fig, "f1_model")
 
 
@@ -150,16 +158,16 @@ def fig_N_scaling():
     N = np.logspace(np.log10(2), 6, 600)
     tau_ns = tau_measurement(N, 1e9) * 1e9
 
-    ax.loglog(N, tau_ns, color=BLUE, lw=1.6, zorder=3)
+    ax.loglog(N, tau_ns, color=BLUE, lw=2.0, zorder=3)
 
     marks = [(2, RED, r"$N=2$"), (1e3, ORANGE, r"$N=10^{3}$"),
              (1e6, GREEN, r"$N=10^{6}$")]
     for Nv, col, lbl in marks:
         tv = tau_measurement(Nv, 1e9) * 1e9
-        ax.scatter([Nv], [tv], color=col, s=34, zorder=5, edgecolor="white",
-                   linewidth=0.6)
-        ax.annotate(f"{tv:.2f} ns", xy=(Nv, tv), fontsize=7.5, color=col,
-                    xytext=(8, 5), textcoords="offset points",
+        ax.scatter([Nv], [tv], color=col, s=46, zorder=5, edgecolor="white",
+                   linewidth=0.8)
+        ax.annotate(f"{tv:.2f} ns", xy=(Nv, tv), fontsize=9, color=col,
+                    xytext=(10, 6), textcoords="offset points",
                     ha="left", va="center")
 
     ax.set_xlabel(r"Number of outcomes $N$")
@@ -168,7 +176,7 @@ def fig_N_scaling():
     ax.xaxis.set_major_formatter(LogFormatterSciNotation())
     ax.yaxis.set_major_formatter(LogFormatterSciNotation())
     _style_axes(ax)
-    fig.tight_layout(pad=0.5)
+    fig.tight_layout(pad=0.7)
     save(fig, "f2_Nscale")
 
 
@@ -178,17 +186,17 @@ def fig_gamma_scaling():
     gamma = np.logspace(2, 10, 800)
     tau_s = tau_measurement(N=2, gamma=gamma)
 
-    ax.loglog(gamma, tau_s, color=PURPLE, lw=1.6, zorder=3)
+    ax.loglog(gamma, tau_s, color=PURPLE, lw=2.0, zorder=3)
 
     regimes = [(1e2, "optical lattice", GREEN),
                (1e5, "NV center", ORANGE),
                (1e9, "circuit QED", BLUE)]
     for gv, lbl, col in regimes:
         tv = tau_measurement(N=2, gamma=gv)
-        ax.scatter([gv], [tv], color=col, s=36, zorder=5,
-                   edgecolor="white", linewidth=0.6)
-        ax.annotate(lbl, xy=(gv, tv), fontsize=7.5, color=col,
-                    xytext=(8, 6), textcoords="offset points",
+        ax.scatter([gv], [tv], color=col, s=46, zorder=5,
+                   edgecolor="white", linewidth=0.8)
+        ax.annotate(lbl, xy=(gv, tv), fontsize=9, color=col,
+                    xytext=(10, 6), textcoords="offset points",
                     ha="left", va="center")
 
     ax.set_xlabel(r"$\gamma/2\pi$ (Hz)")
@@ -197,7 +205,7 @@ def fig_gamma_scaling():
     ax.xaxis.set_major_formatter(LogFormatterSciNotation())
     ax.yaxis.set_major_formatter(LogFormatterSciNotation())
     _style_axes(ax)
-    fig.tight_layout(pad=0.5)
+    fig.tight_layout(pad=0.7)
     save(fig, "f3_gamma")
 
 
@@ -213,21 +221,21 @@ def fig_fidelity():
         tau_M = tau_measurement(N=2, gamma=gamma)
         tau_arr = np.linspace(0, 4 * tau_M, 1000)
         F = fidelity(tau_arr, tau_M, gamma_sat=gamma)
-        ax.plot(tau_arr / tau_M, F, color=col, lw=1.5, label=lbl, zorder=3)
+        ax.plot(tau_arr / tau_M, F, color=col, lw=1.8, label=lbl, zorder=3)
 
-    ax.axvline(1.0, color=GREY, ls="--", lw=1.0,
+    ax.axvline(1.0, color=GREY, ls="--", lw=1.2,
                label=r"$\tau = \tau_{\mathcal{M}}$")
-    ax.axhline(1.0, color=LIGHT_GREY, ls=":", lw=0.8)
-    ax.axhline(0.5, color=LIGHT_GREY, ls=":", lw=0.8)
+    ax.axhline(1.0, color=LIGHT_GREY, ls=":", lw=1.0)
+    ax.axhline(0.5, color=LIGHT_GREY, ls=":", lw=1.0)
     ax.set_xlabel(r"$\tau / \tau_{\mathcal{M}}$")
     ax.set_ylabel("Fidelity $F$")
     ax.set_title("Fidelity vs integration time")
     ax.set_ylim(0.45, 1.05)
     ax.set_xlim(0, 4)
     ax.legend(loc="lower right", frameon=True, framealpha=0.95,
-              edgecolor=GREY, fontsize=7.5)
+              edgecolor=GREY, fontsize=8.5)
     _style_axes(ax)
-    fig.tight_layout(pad=0.5)
+    fig.tight_layout(pad=0.7)
     save(fig, "f4_fidelity")
 
 
@@ -243,25 +251,25 @@ def fig_darwinism():
 
     for d_S, col, lbl in zip(d_S_vals, colors, labels):
         tau_ps = tau_objectivity(d_S, R, gamma) * 1e12
-        ax.loglog(R, tau_ps, color=col, lw=1.4, label=lbl, zorder=3)
+        ax.loglog(R, tau_ps, color=col, lw=1.7, label=lbl, zorder=3)
 
     tau_macro = tau_objectivity(1e23, 1e20, 1e14) * 1e12
-    ax.scatter([1e20], [tau_macro], color=RED, s=36, zorder=5,
-               edgecolor="white", linewidth=0.6)
+    ax.scatter([1e20], [tau_macro], color=RED, s=46, zorder=5,
+               edgecolor="white", linewidth=0.8)
     ax.annotate(f"{tau_macro:.2f} ps", xy=(1e20, tau_macro),
-                fontsize=7.5, color=RED,
-                xytext=(-62, 8), textcoords="offset points",
+                fontsize=9, color=RED,
+                xytext=(-70, 10), textcoords="offset points",
                 ha="right", va="center")
 
     ax.set_xlabel("Redundancy $R$")
     ax.set_ylabel(r"$\tau_{\rm obj}$ (ps)")
     ax.set_title(r"Objectivity timescale, $\gamma = 10^{14}\ \mathrm{s}^{-1}$")
     ax.legend(loc="upper left", frameon=True, framealpha=0.95,
-              edgecolor=GREY, fontsize=8)
+              edgecolor=GREY, fontsize=9)
     ax.xaxis.set_major_formatter(LogFormatterSciNotation())
     ax.yaxis.set_major_formatter(LogFormatterSciNotation())
     _style_axes(ax)
-    fig.tight_layout(pad=0.5)
+    fig.tight_layout(pad=0.7)
     save(fig, "f5_darwin")
 
 
@@ -271,4 +279,4 @@ if __name__ == "__main__":
     fig_gamma_scaling()
     fig_fidelity()
     fig_darwinism()
-    print("done ->", OUTDIR)
+    print("done ->", OUTDIR_PNG, "and", OUTDIR_EPS)

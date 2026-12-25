@@ -14,25 +14,27 @@ argument together with Landauer's principle.
 ## Files
 
 ```
-bound.py        physics functions (Python)
-plots.py        figure generation (Python)
-test_bound.py   9 numerical tests (Python)
+src/python/
+  bound.py        physics functions (Python)
+  plots.py        figure generation (Python)
+  test_bound.py   9 numerical tests (Python)
 
-tau_measurement.m   measurement bound
-tau_objectivity.m   quantum Darwinism timescale
-tau_syndrome.m      surface-code syndrome time
-tau_circuit_qed.m   dispersive readout bound
-tau_metrology.m     N-level phase-resolution bound
-snr.m               heterodyne SNR
-fidelity.m          piecewise fidelity model
-plots.m             figure generation (MATLAB / Octave)
-run_tests.m         verify the .m functions
-assets/
-  f1_model.eps / .png
-  f2_Nscale.eps / .png
-  f3_gamma.eps / .png
-  f4_fidelity.eps / .png
-  f5_darwin.eps / .png
+src/matlab/
+  tau_measurement.m    measurement bound
+  tau_objectivity.m    quantum Darwinism timescale
+  tau_syndrome.m       surface-code syndrome time
+  tau_circuit_qed.m    dispersive readout bound
+  tau_metrology.m      N-level phase-resolution bound
+  snr.m                heterodyne SNR
+  fidelity.m           piecewise fidelity model
+  plots.m              figure generation (MATLAB / Octave)
+  run_tests.m          verify the .m functions
+
+figures/
+  eps/
+    f1_model.eps   f2_Nscale.eps   f3_gamma.eps   f4_fidelity.eps   f5_darwin.eps
+  png/
+    f1_model.png   f2_Nscale.png   f3_gamma.png   f4_fidelity.png   f5_darwin.png
 ```
 
 `bound.py` has all the formulas as plain Python functions. In goes a number, out comes
@@ -53,10 +55,14 @@ Python 3.8+, numpy, matplotlib.  (MATLAB/Octave: any recent version; the
 ## Running
 
 ```bash
-python3 plots.py                    # generate all figures (Python)
-python3 -m unittest test_bound -v   # run tests (Python)
+# Python
+cd src/python
+python3 plots.py                    # generate all figures -> figures/eps/ and figures/png/
+python3 -m unittest test_bound -v   # run tests
 
-octave --no-gui --quiet plots.m     # generate all figures (MATLAB/Octave)
+# MATLAB / Octave
+cd src/matlab
+octave --no-gui --quiet plots.m     # generate all figures
 octave --no-gui --quiet run_tests.m # verify the .m functions
 ```
 
@@ -111,35 +117,35 @@ so the correct factor is 43 ln 10. The code uses the right number.
 
 ### Measurement model
 
-![model schematic](assets/f1_model.png)
+![model schematic](figures/png/f1_model.png)
 
 System S couples to environment fragments through channel E_t. The bound says the
 environment needs at least τ_M to collect enough information to tell N outcomes apart.
 
 ### Bound vs number of outcomes
 
-![tau_M vs N](assets/f2_Nscale.png)
+![tau_M vs N](figures/png/f2_Nscale.png)
 
 τ_M vs N at γ/2π = 1 GHz. Binary measurements land at 0.11 ns; 10⁶ outcomes push it
 to ~2.2 ns.
 
 ### Bound vs coupling strength
 
-![tau_M vs gamma](assets/f3_gamma.png)
+![tau_M vs gamma](figures/png/f3_gamma.png)
 
 τ_M vs γ at N = 2, from optical-lattice couplings (100 Hz, ~1 ms timescales) up
 through NV centers to circuit QED (10⁹ Hz, sub-nanosecond).
 
 ### Fidelity vs integration time
 
-![fidelity vs tau](assets/f4_fidelity.png)
+![fidelity vs tau](figures/png/f4_fidelity.png)
 
 Fidelity vs integration time for three coupling strengths. Below τ_M the fidelity
 can't hit 1, regardless of measurement power. Above it, exponential saturation.
 
 ### Objectivity timescale
 
-![objectivity timescale](assets/f5_darwin.png)
+![objectivity timescale](figures/png/f5_darwin.png)
 
 Objectivity timescale vs redundancy R for several system sizes, at γ = 10¹⁴ s⁻¹.
 Even at d_S = 10²³ and R = 10²⁰, the number is ~0.16 ps.
